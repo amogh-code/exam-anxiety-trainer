@@ -21,7 +21,7 @@ function gather(T) {
   };
 }
 // a turned shape from [radius, height] pairs, flattened front to back
-function turned(T, profile, flat = 1, seg = 18, from = 0, sweep = Math.PI * 2, smooth = 3) {
+function turned(T, profile, flat = 1, seg = 16, from = 0, sweep = Math.PI * 2, smooth = 2) {
   const pts = [];
   // a soft curve through the points (Catmull-Rom)
   for (let i = 0; i < profile.length - 1; i++) for (let k = 0; k < smooth; k++) {
@@ -32,9 +32,9 @@ function turned(T, profile, flat = 1, seg = 18, from = 0, sweep = Math.PI * 2, s
   pts.push(new T.Vector2(...profile.at(-1)));
   return new T.LatheGeometry(pts, seg, from, sweep).scale(1, 1, flat);
 }
-const ball = (T, r, x, y, z, sx = 1, sy = 1, sz = 1, w = 14, h = 10) => new T.SphereGeometry(r, w, h).scale(sx, sy, sz).translate(x, y, z);
+const ball = (T, r, x, y, z, sx = 1, sy = 1, sz = 1, w = 10, h = 7) => new T.SphereGeometry(r, w, h).scale(sx, sy, sz).translate(x, y, z);
 function limb(T, a, b, r0, r1 = r0) {
-  const d = new T.Vector3(b[0] - a[0], b[1] - a[1], b[2] - a[2]), l = d.length(), g = new T.CylinderGeometry(r1, r0, l, 10, 1);
+  const d = new T.Vector3(b[0] - a[0], b[1] - a[1], b[2] - a[2]), l = d.length(), g = new T.CylinderGeometry(r1, r0, l, 8, 1);
   g.applyQuaternion(new T.Quaternion().setFromUnitVectors(new T.Vector3(0, 1, 0), d.normalize()));
   return g.translate((a[0] + b[0]) / 2, (a[1] + b[1]) / 2, (a[2] + b[2]) / 2);
 }
@@ -42,7 +42,7 @@ function limb(T, a, b, r0, r1 = r0) {
 // Sits facing the front of the hall (away from you, towards -z). The origin is on the floor under the seat.
 export function buildDoll(T, kind) {
   const b = gather(T), hair = kind === 'crop' ? '#1d1a1c' : kind === 'bob' ? '#2a1d18' : '#171416';
-  b.add(turned(T, [[0.001, 0.44], [0.15, 0.44], [0.182, 0.50], [0.17, 0.66], [0.178, 0.80], [0.19, 0.90], [0.165, 0.985], [0.09, 1.03], [0.05, 1.045], [0.001, 1.045]], 0.74, 24), '#ffffff', BODY, SHIRT);
+  b.add(turned(T, [[0.001, 0.44], [0.15, 0.44], [0.182, 0.50], [0.17, 0.66], [0.178, 0.80], [0.19, 0.90], [0.165, 0.985], [0.09, 1.03], [0.05, 1.045], [0.001, 1.045]], 0.74, 18), '#ffffff', BODY, SHIRT);
   b.add(limb(T, [0, 1.02, 0], [0, 1.11, -0.01], 0.046), '#ffffff', BODY, SKIN);
   for (const s of [-1, 1]) {
     b.add(limb(T, [s * 0.09, 0.50, -0.02], [s * 0.10, 0.50, -0.40], 0.075, 0.06), '#33435c'); b.add(ball(T, 0.06, s * 0.10, 0.50, -0.40), '#33435c');
@@ -55,10 +55,10 @@ export function buildDoll(T, kind) {
   }
   b.add(limb(T, [0.085, 0.77, -0.45], [0.12, 0.90, -0.40], 0.007), '#c22b4e', HAND);
   // head
-  b.add(ball(T, 0.118, 0, 1.205, -0.01, 0.94, 1.1, 1, 20, 14), '#ffffff', HEAD, SKIN);
+  b.add(ball(T, 0.118, 0, 1.205, -0.01, 0.94, 1.1, 1, 16, 11), '#ffffff', HEAD, SKIN);
   for (const s of [-1, 1]) { b.add(ball(T, 0.017, s * 0.043, 1.215, -0.119, 1, 1.35, 0.6, 8, 6), '#141216', HEAD); b.add(ball(T, 0.03, s * 0.111, 1.20, 0, 0.5, 1, 0.8, 8, 6), '#ffffff', HEAD, SKIN); }
   b.add(ball(T, 0.013, 0, 1.185, -0.128, 1, 1, 1, 6, 5), '#ffffff', HEAD, SKIN);
-  const cap = (r, from, tilt, w = 1, h = 1.1) => { const g = new T.SphereGeometry(r, 22, 12, 0, Math.PI * 2, 0, from); g.rotateX(tilt); g.scale(w, h, 1); return g.translate(0, 1.21, 0.0); };
+  const cap = (r, from, tilt, w = 1, h = 1.1) => { const g = new T.SphereGeometry(r, 18, 9, 0, Math.PI * 2, 0, from); g.rotateX(tilt); g.scale(w, h, 1); return g.translate(0, 1.21, 0.0); };
   if (kind === 'turban') {
     b.add(cap(0.128, 1.5, 0.2), '#2a4a8c', HEAD); for (const [y, r, t] of [[1.265, 0.118, 0.2], [1.30, 0.108, 0.05], [1.33, 0.088, -0.1]]) { const g = new T.TorusGeometry(r, 0.034, 8, 22); g.rotateX(Math.PI / 2 + t); b.add(g.translate(0, y, 0.005), '#33589f', HEAD); }
   } else if (kind === 'scarf') {
@@ -68,7 +68,7 @@ export function buildDoll(T, kind) {
     if (kind === 'short') b.add(ball(T, 0.06, 0.03, 1.315, -0.05, 1.5, 0.7, 1.1), hair, HEAD);
     if (kind === 'bun') { b.add(ball(T, 0.062, 0, 1.27, 0.135), hair, HEAD); b.add(new T.TorusGeometry(0.038, 0.012, 6, 14).translate(0, 1.265, 0.10), '#e9e4d4', HEAD); }
     if (kind === 'bob') b.add(turned(T, [[0.128, 1.22], [0.145, 1.14], [0.142, 1.09], [0.10, 1.09]], 0.98), hair, HEAD);
-    if (kind === 'plait') { for (let i = 0; i < 6; i++) b.add(ball(T, 0.036 - i * 0.002, (i % 2 - 0.5) * 0.012, 1.14 - i * 0.052, 0.125 + Math.sin(i * 0.5) * 0.025, 1, 0.95, 0.8, 10, 7), hair, HEAD); b.add(ball(T, 0.026, 0, 0.83, 0.14, 1.7, 0.7, 0.7, 8, 6), '#c22b4e', HEAD); }
+    if (kind === 'plait') { for (let i = 0; i < 6; i++) b.add(ball(T, 0.036 - i * 0.002, (i % 2 - 0.5) * 0.012, 1.14 - i * 0.052, 0.125 + Math.sin(i * 0.5) * 0.025, 1, 0.95, 0.8, 8, 5), hair, HEAD); b.add(ball(T, 0.026, 0, 0.83, 0.14, 1.7, 0.7, 0.7, 8, 6), '#c22b4e', HEAD); }
   }
   return b.done();
 }

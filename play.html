@@ -1,0 +1,63 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>The exam hall · Exam Anxiety Trainer</title>
+<meta name="description" content="Sit the worst exam of your life in a 3D exam hall, and find out which pressure really costs you marks.">
+<meta name="theme-color" content="#9fc4b4">
+<meta property="og:title" content="Have your worst exam here">
+<meta property="og:description" content="Ring the bell. Find out which pressure really costs you marks.">
+<meta property="og:image" content="https://amogh-code.github.io/exam-anxiety-trainer/shots/hall.jpg">
+<meta property="og:url" content="https://amogh-code.github.io/exam-anxiety-trainer/play.html">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="icon.svg" type="image/svg+xml">
+<link rel="preload" href="assets/fonts/khand-latin-700.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="modulepreload" href="vendor/three.js">
+<link rel="stylesheet" href="src/paint.css">
+<link rel="stylesheet" href="src/map.css">
+<link rel="stylesheet" href="src/style.css">
+<script type="module" src="src/main.js"></script>
+</head>
+<body>
+<main>
+  <section id="stage" class="plain" aria-label="The exam hall">
+    <canvas id="hall" data-busy aria-hidden="true"></canvas>
+    <h1 id="wall" aria-live="polite">Ring the bell.</h1>
+    <button id="bell" aria-label="Ring the bell"><i></i></button>
+    <p id="nudge" aria-hidden="true"><span class="mouse">Click it, or press Enter</span><span class="thumb">Tap it</span></p>
+    <div id="shouts" aria-hidden="true"></div>
+    <div id="sheet" class="down"><div class="paper"><div class="time" hidden><i></i></div><div class="body"></div><p class="keys" aria-hidden="true"></p></div></div>
+    <div id="dark" aria-hidden="true"></div>
+    <p id="opening" role="status"><span>Opening the hall</span><i></i></p>
+    <div id="trouble" role="alert" hidden><span>The 3D hall didn’t open. This plain one works the same.</span><button data-touch>Try again</button></div>
+    <div id="tabs">
+      <button id="quiet" data-touch aria-pressed="false" aria-label="Sound"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 9.5h4l5-4v13l-5-4H4z"/><path class="wave" d="M16 9c1.6 1.7 1.6 4.3 0 6M18.6 6.6c3 3 3 7.8 0 10.8"/><path class="cross" d="m16.5 9.5 5 5m0-5-5 5"/></svg><span>Sound off</span></button>
+      <button id="leave" data-touch hidden>Leave</button>
+    </div>
+    <div id="pause" hidden><button data-touch>Carry on</button></div>
+  </section>
+
+  <section id="map" aria-label="Your pressure map">
+    <h2 id="finding">Here’s a made-up student.</h2>
+    <figure id="chart"></figure>
+    <div id="again"></div>
+    <p id="keep" hidden><span>Kept in this browser only.</span> <button id="clear">Clear my map</button></p>
+  </section>
+
+  <section id="fine">
+    <a class="more" href="how.html">How it works, and what it can’t tell you</a>
+    <p class="help">If it ever feels like too much, <a href="tel:14416">call 14416</a>. <span class="one">Tele-MANAS</span>, India, free, day and night.</p>
+  </section>
+
+  <section id="floor">
+    <now-you-know>
+      <p>Guessing the worst first, then checking what really happened, is one way therapists shrink a fear.</p>
+      <p>Among 309 medical students, nerves didn’t predict the exam mark once you knew how much each one had learned.</p>
+      <p>Tell a friend: practice tests don’t only teach you. Across studies, students who took them were less anxious about exams.</p>
+    </now-you-know>
+  </section>
+</main>
+<script src="https://amogh-code.github.io/signature.js" defer></script>
+</body>
+</html>

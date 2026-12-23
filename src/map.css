@@ -1,0 +1,18 @@
+/* The pressure map, on a sheet of paper held by two pins. */
+#chart{position:relative;max-width:980px;margin:auto;padding:30px 14px 22px;background:var(--paper);box-shadow:0 1px 0 #fff inset,0 18px 40px #1c3a3355;rotate:-.7deg}
+#chart::before,#chart::after{content:"";position:absolute;top:10px;width:17px;height:17px;border-radius:50%;background:radial-gradient(circle at 35% 30%,#e8eef0,#7e8a8e 60%,#4d585c);box-shadow:2px 5px 5px #0005}
+#chart::before{left:12px}#chart::after{right:12px}
+#chart svg{display:block;width:100%;height:auto;overflow:visible}
+.grid{stroke:#f3c6d5;stroke-width:1}.zero{stroke:var(--deep);stroke-width:2}
+.pip{stroke:var(--pink);stroke-width:1.5}
+#chart text{font-family:Khand;fill:var(--soft);stroke:none;font-size:16px}
+#chart .pipnum{font-size:13px;fill:var(--deep)}#chart .axis{font-size:18px}
+#chart .corner{font-size:clamp(20px,3vw,32px);font-weight:700;fill:#dc9db6}
+#chart .name{font-size:20px;fill:var(--ink);paint-order:stroke;stroke:var(--paper);stroke-width:5}
+.blob{cursor:pointer;outline-offset:6px}
+.blob rect{stroke:none;fill:#0000}
+.smear{stroke:#3a383f;stroke-opacity:.34;stroke-width:3.4}
+.puck{fill:var(--paper);stroke:var(--ink);stroke-width:2.5}
+.sign{color:var(--ink)}
+.on .puck{fill:var(--ink)}.on .sign{color:var(--paper)}.on .smear{stroke-opacity:.6}.on .name{font-weight:700}
+#chart figcaption{min-height:2.7em;margin-top:12px;padding:0 10px;text-align:center;font-size:clamp(21px,2.6vw,27px);line-height:1.15;text-wrap:balance}

@@ -2,13 +2,21 @@
 
 **Have your worst exam here.** Ring the bell, sit in a 3D exam hall, and find out which pressure really costs you marks: the clock, being watched, rivals, high stakes or noise.
 
-**Live: https://amogh-code.github.io/exam-anxiety-trainer/**
+**Live: https://amogh-code.github.io/exam-anxiety-trainer/** · [the hall](https://amogh-code.github.io/exam-anxiety-trainer/play.html) · [how it works](https://amogh-code.github.io/exam-anxiety-trainer/how.html)
 
 ![The hall](shots/hall.jpg)
 
 You answer six quick questions in peace. You guess how you'll do in the worst exam ever. Then you sit it: the lights flicker, the invigilator walks up, the ranks drop, the power goes, the pen dies. Afterwards you see what you feared next to what happened, and a map of how tense each pressure made you against the marks it cost.
 
-It is one visit, not a daily app. Nothing is stored or sent anywhere.
+It is one visit, not a daily app. Your answers stay in your own browser so the map is still there if you come back, and one button clears them. Nothing is sent anywhere. Sound starts off.
+
+On a laptop: Enter rings the bell, A to D or the arrows answer, M is sound, Esc pauses. On a phone everything is under your thumb, upright or on its side.
+
+## The pages
+
+- **`index.html`** is the start: a hall ticket whose stub tears off.
+- **`play.html`** is the exam hall and your map.
+- **`how.html`** is the method, what was checked, what was not, and the sources.
 
 ## How it works
 
@@ -32,13 +40,13 @@ No AI service is used.
 | 40 calm, 24 hurried | 74% | 4.8 marks | 6.5 marks |
 | 200 calm, 200 hurried | 79% | 2.2 marks | 2.5 marks |
 
-**On made-up students** who sat the full visit, 120 of each kind:
+**On made-up students** who sat the full visit, 150 of each kind:
 
 | What one pressure really did | True cost inside its 80% range | Named the right pressure of five |
 |---|---|---|
 | Nothing | 95% | |
 | A small cost | 95% | 33% |
-| A middling cost | 74% | 53% |
+| A middling cost, about 19 marks | 74% | 53% |
 | A big cost | 38% | 71% |
 
 Guessing would name the right one 20% of the time.
@@ -48,6 +56,7 @@ Guessing would name the right one 20% of the time.
 - One sitting is a hint, not a verdict. Big costs usually show up smaller than they are.
 - The real data is a word task, not an exam, and only tests hurrying. The other four pressures have been checked on made-up students only.
 - Nobody has tested whether this helps in a real exam. It isn't treatment.
+- It has been played in Chrome at laptop and phone sizes. It has not been tried in Safari.
 - Calming down after the breathing may just be time passing.
 
 ## Run it

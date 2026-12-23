@@ -133,7 +133,7 @@ export async function createHall(canvas, handle, { onStrike = () => {}, onProgre
     mine.forEach((s, i) => {
       s.mesh = m; s.i = i; s.pose = pose; s.more = more; more[i * 4] = s.seed; more[i * 4 + 1] = 1; pose[i * 4 + 2] = 1;
       linear(SHIRTS[Math.floor(s.seed * 7919) % SHIRTS.length]).toArray(shirt, i * 3); linear(SKINS[Math.floor(s.seed * 5003) % SKINS.length]).toArray(skin, i * 3);
-      s.drop = new Spring(3.2, 90, 11); s.yaw = new Spring(0, 38, 8); s.nod = new Spring(-0.42, 38, 8); s.hand = new Spring(0, 70, 9); s.lean = new Spring(0, 40, 8); s.in = false; s.scale = 0.95 + 0.1 * ((s.seed * 31) % 1);
+      s.drop = new Spring(3.2, 90, 11); s.yaw = new Spring(0, 38, 8); s.nod = new Spring(-0.42, 38, 8); s.hand = new Spring(0, 70, 9); s.lean = new Spring(0, 40, 8); s.in = false; s.due = 0; s.scale = 0.95 + 0.1 * ((s.seed * 31) % 1);
     });
     for (const [name, a, n] of [['pose', pose, 4], ['more', more, 4], ['shirt', shirt, 3], ['skin', skin, 3]]) g.setAttribute(name, new T.InstancedBufferAttribute(a, n));
     m.frustumCulled = false; crowd.add(m); return m;
@@ -238,12 +238,12 @@ export async function createHall(canvas, handle, { onStrike = () => {}, onProgre
   function frame() {
     portrait = camera.aspect < 0.8;
     const f = state.exam ? (portrait ? 66 : 54) : portrait ? 62 : 44;
-    fov.goal = f + state.stretch * 26; pitch.goal = state.exam ? (portrait ? -0.165 : -0.035) : portrait ? 0.03 : 0.055;
+    fov.goal = f + state.stretch * 26; pitch.goal = state.exam ? (portrait ? -0.165 : height < 480 ? -0.16 : -0.035) : portrait ? 0.03 : 0.055;
     const half = Math.tan(f * Math.PI / 360) * 2.95 * camera.aspect; bell.position.x = portrait ? 0 : Math.min(1.46, half * 0.68); bell.position.y = BELL.y + 0.62 + (portrait ? -0.46 : -0.42);
   }
   function resize() {
     const w = canvas.clientWidth, h = canvas.clientHeight; if (!w || !h || (w === width && h === height)) return;
-    width = w; height = h; renderer.setPixelRatio(Math.min(devicePixelRatio || 1, w * h > 1.2e6 ? 1.5 : 2)); renderer.setSize(w, h, false); camera.aspect = w / h; frame(); fov.set(fov.goal); layWords();
+    width = w; height = h; renderer.setPixelRatio(sharp * Math.min(devicePixelRatio || 1, w * h > 1.2e6 ? 1.5 : 2)); renderer.setSize(w, h, false); const was = camera.aspect; camera.aspect = w / h; if (was !== camera.aspect) { frame(); fov.set(fov.goal); layWords(); }
   }
 
   let full = false;
@@ -255,6 +255,7 @@ export async function createHall(canvas, handle, { onStrike = () => {}, onProgre
     light.uTube.value = Math.max(0, tube.step(dt)) * blink; light.uGlow.value = Math.max(0, glow.step(dt));
     bell.rope.color.setRGB(0.10, 0.065, 0.04).multiplyScalar(0.25 + light.uSun.value * 0.8 + light.uTube.value * 0.6).convertLinearToSRGB();
     for (const s of seats) {
+      if (s.due && time >= s.due) { s.due = 0; if (s.coming) { s.in = true; s.drop.set(3); s.drop.goal = 0; } else if (s.in && s.drop.goal < 5) { s.drop.goal = 6; s.due = time + 0.9; } else { s.in = false; s.drop.set(3.2); s.hand.goal = 0; } }
       const i = s.i * 4, y = s.drop.step(dt), squash = s.in ? clamp(1 - s.drop.v * 0.012, 0.8, 1.18) : 1, toMe = Math.atan2(eye.x - s.x, eye.z - s.z);
       // Heads point down the hall (away from you) until they turn to stare.
       let turn = Math.atan2(Math.sin(toMe - Math.PI), Math.cos(toMe - Math.PI)); turn = clamp(turn, -2.7, 2.7);
@@ -284,8 +285,10 @@ export async function createHall(canvas, handle, { onStrike = () => {}, onProgre
   }
   let lastHands = -1; function drawClockEvery(a) { const tick = Math.floor(a * 12 / 0.10472); if (tick !== lastHands) { lastHands = tick; drawClock(tick * 0.10472 / 12); if (state.ticking && api.onTick) api.onTick(); } }
 
-  let running = false, last = 0, id = 0;
-  const loop = now => { id = requestAnimationFrame(loop); const dt = Math.min(0.05, (now - last) / 1000 || 0.016); last = now; resize(); frame(); step(dt); follow(); renderer.render(scene, camera); };
+  // If frames come late, draw fewer pixels rather than fewer frames.
+  let running = false, last = 0, id = 0, frames = 0, spent = 0, sharp = 1;
+  const pace = dt => { if (frames++ < 0) return; spent += dt; if (frames < 45) return; const mean = spent / frames; frames = spent = 0; if (mean > 0.0195 && sharp > 0.5) { sharp *= 0.84; width = 0; } };
+  const loop = now => { id = requestAnimationFrame(loop); const dt = Math.min(0.05, (now - last) / 1000 || 0.016); last = now; pace(dt); resize(); frame(); step(dt); follow(); renderer.render(scene, camera); };
 
   // ---------- touching the bell: a round button lies over it and follows it ----------
   let held = null;
@@ -300,7 +303,7 @@ export async function createHall(canvas, handle, { onStrike = () => {}, onProgre
 
   const api = {
     state, say, board, strike, sun, tube, glow, roll, lean, yaw, seats, portrait: () => portrait, onTick: null,
-    start() { if (!running) { running = true; last = performance.now(); id = requestAnimationFrame(loop); } }, stop() { running = false; cancelAnimationFrame(id); },
+    start() { if (!running) { running = true; frames = -30; spent = 0; last = performance.now(); id = requestAnimationFrame(loop); } }, stop() { running = false; cancelAnimationFrame(id); },
     info: () => ({ triangles: renderer.info.render.triangles, calls: renderer.info.render.calls, pixels: renderer.getPixelRatio() }),
     // for pictures and tests: advance by hand
     advance(seconds, draw = true) { resize(); for (let t = 0; t < seconds; t += 0.03) { frame(); step(0.03); } follow(); if (draw) renderer.render(scene, camera); },
@@ -308,8 +311,8 @@ export async function createHall(canvas, handle, { onStrike = () => {}, onProgre
     bell(show) { hide.goal = show ? 0 : 1; const s = seats.find(s => s.row === 4 && s.col === (portrait ? 3 : 4)); if (full) { s.in = true; s.drop.goal = show ? 6 : 0; } },
     // where the bell is on the page, for the keyboard button that sits over it
     bellBox() { P.set(bell.position.x, bell.position.y - 0.62, BELL.z).project(camera); const r = BELL.r * 1.15 / (Math.tan(camera.fov * Math.PI / 360) * 2.95) * height / 2; return { x: (P.x + 1) / 2 * width, y: (1 - P.y) / 2 * height, r }; },
-    enter(stagger = 0.02) { full = true; seats.forEach(s => { if (!hide.goal && s.row === 4 && s.col === (portrait ? 3 : 4)) return; const d = (7 - s.row) * 90 + Math.abs(s.col - 3) * 60 + s.seed * 160; setTimeout(() => { s.in = true; s.drop.set(3); s.drop.goal = 0; }, calmMotion.matches ? 0 : d * stagger * 50); }); },
-    leave() { full = false; seats.forEach(s => setTimeout(() => { s.drop.goal = 6; setTimeout(() => { s.in = false; s.drop.set(3.2); s.hand.goal = 0; }, 900); }, s.seed * 700)); },
+    enter() { full = true; seats.forEach(s => { if (!hide.goal && s.row === 4 && s.col === (portrait ? 3 : 4)) return; s.coming = true; s.due = time + (calmMotion.matches ? 0.001 : ((7 - s.row) * 90 + Math.abs(s.col - 3) * 60 + s.seed * 160) / 1000); }); },
+    leave() { full = false; seats.forEach(s => { s.coming = false; s.due = time + s.seed * 0.7 + 0.001; }); },
     hand(i, up = 1) { const near = seats.filter(s => s.row < 5 && s.row > 0).sort((a, b) => a.seed - b.seed)[i % 28]; if (near) near.hand.goal = up; },
     handsDown() { seats.forEach(s => { s.hand.goal = 0; }); },
     guard(where, onArrive) {

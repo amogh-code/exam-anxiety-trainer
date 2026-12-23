@@ -42,7 +42,7 @@ export function createMap(figure, time) {
     text(svg, W - m.r, H - 6, 'all bark', 'corner', 'end'); text(svg, X(-0.2), Y(top) + (small ? 22 : 30), 'quiet thief', 'corner', 'start');
     // keep neighbours apart
     const items = Object.entries(data).map(([name, d]) => ({ name, d, x: X(d.tense), y: Y(d.mid) })), gap = small ? 40 : 58;
-    for (let k = 0; k < 60; k++) for (const a of items) for (const b of items) if (a !== b && Math.abs(a.x - b.x) < gap && Math.abs(a.y - b.y) < gap) { const s = a.x < b.x || (a.x === b.x && a.name < b.name) ? 1 : -1; a.x = clamp(a.x - s, m.l + 20, W - m.r - 20); b.x = clamp(b.x + s, m.l + 20, W - m.r - 20); }
+    for (let k = 0; k < 60; k++) for (const a of items) for (const b of items) if (a !== b && Math.abs(a.x - b.x) < (Math.abs(a.y - b.y) < gap ? gap : a.d.hi > b.d.lo && b.d.hi > a.d.lo ? gap * 0.72 : 0)) { const s = a.x < b.x || (a.x === b.x && a.name < b.name) ? 1 : -1; a.x = clamp(a.x - s, m.l + 20, W - m.r - 20); b.x = clamp(b.x + s, m.l + 20, W - m.r - 20); }
     const taken = items.map(({ x, y, d }) => { const r = small ? 17 : 23; return [x - r, y - r, x + r, y + r]; }).concat(items.map(({ x, d }) => { const r = small ? 11 : 15; return [x - r, Y(d.hi), x + r, Y(d.lo)]; }));
     marks = items.map(({ name, d, x, y }, i) => {
       const g = make('g', { class: 'blob', tabindex: 0, role: 'button', 'aria-label': `${LABEL[name]}. ${sentence(name, d, sample)}` }, svg), body = make('g', {}, g), r = small ? 17 : 23, y0 = Y(d.hi) - y, y1 = Y(d.lo) - y;
@@ -60,12 +60,12 @@ export function createMap(figure, time) {
       return mark;
     });
     figure.replaceChildren(svg, note); const on = marks.find(k => k.name === active); if (on) on.g.classList.add('on');
-    note.textContent = on ? sentence(on.name, data[on.name], sample) : sample ? 'A made-up student. Sit an exam to draw your own.' : 'Touch a mark.';
+    note.textContent = on ? sentence(on.name, data[on.name], sample) : sample ? 'Touch a mark. Then draw your own.' : 'Touch a mark.';
     place();
   }
   const place = () => { for (const k of marks) k.g.setAttribute('transform', `translate(${(k.x + k.sx.x).toFixed(1)} ${(k.y + k.sy.x).toFixed(1)})`); };
   let seen = false; new IntersectionObserver(e => { seen = e[0].isIntersecting; }).observe(figure);
   time.watchers.add(dt => { if (!seen) return; let moving = false; for (const k of marks) { k.sx.step(dt); k.sy.step(dt); moving ||= Math.abs(k.sx.v) + Math.abs(k.sy.v) > 0.02; } if (moving) place(); });
   let w = 0; new ResizeObserver(() => { if (figure.clientWidth !== w) { w = figure.clientWidth; draw(); } }).observe(figure);
-  return { set(next, name) { data = next; sample = false; active = name || null; draw(); }, draw };
+  return { set(next, name) { data = next; sample = false; active = name || null; draw(); }, clear() { data = SAMPLE; sample = true; active = null; draw(); }, draw };
 }

@@ -1,0 +1,19 @@
+/* What every page of the hall is painted with. */
+@font-face{font-family:Khand;font-weight:500;src:url(../assets/fonts/khand-latin-500.woff2) format("woff2");font-display:swap}
+@font-face{font-family:Khand;font-weight:700;src:url(../assets/fonts/khand-latin-700.woff2) format("woff2");font-display:swap}
+@font-face{font-family:Stix;font-weight:400;src:url(../assets/fonts/stix-two-text-latin-400.woff2) format("woff2");font-display:swap}
+@font-face{font-family:Stix;font-weight:600;src:url(../assets/fonts/stix-two-text-latin-600.woff2) format("woff2");font-display:swap}
+:root{--mint:#a9cbb8;--mint-lit:#c4dccb;--teal:#17514f;--floor:#6f2a22;--paint:#7a1f24;--paper:#fff4f5;--pink:#f3a9c4;--deep:#b83e70;--ink:#2b2a30;--soft:#6d5f68}
+*{box-sizing:border-box;margin:0}
+html{background:var(--mint);-webkit-text-size-adjust:100%}
+body{font:500 19px/1.4 Khand,system-ui,sans-serif;color:var(--ink);overflow-x:clip}
+button{font:inherit;color:inherit;background:none;border:0;padding:0;cursor:pointer;-webkit-tap-highlight-color:transparent}
+a{color:inherit;-webkit-tap-highlight-color:transparent}
+:focus-visible{outline:3px solid var(--deep);outline-offset:3px}
+[hidden]{display:none!important}
+svg{fill:none;stroke:currentColor;stroke-width:1.9;stroke-linecap:round;stroke-linejoin:round}
+.lead{position:absolute;inset:-4px;width:calc(100% + 8px);height:calc(100% + 8px);stroke:#25242bdd;stroke-width:4.2}
+.lead path{stroke-dasharray:1;stroke-dashoffset:1;animation:write .24s ease-out forwards}
+@keyframes write{to{stroke-dashoffset:0}}
+@media (prefers-reduced-motion:reduce){*,::before,::after{animation-duration:1ms!important;transition-duration:1ms!important;scroll-behavior:auto!important}}
+.one{white-space:nowrap}

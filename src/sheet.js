@@ -1,23 +1,21 @@
 // The pink answer sheet. It springs up over the desk, asks one thing at a time and hands back what you marked.
 import { Spring, calmMotion } from './spring.js';
+import { scribble } from './scribble.js';
 
 const LETTERS = 'ABCDEFGH';
 const el = (tag, cls, html) => { const e = document.createElement(tag); if (cls) e.className = cls; if (html !== undefined) e.innerHTML = html; return e; };
-// A scribble that fills a bubble the way a hurried pencil does.
-function scribble(random = Math.random) {
-  let d = '', n = 9; for (let i = 0; i <= n; i++) { const y = 5 + 22 * i / n, w = Math.sqrt(Math.max(0, 132 - (y - 16) ** 2)) + random() * 2; d += `${i ? 'L' : 'M'}${(16 + (i % 2 ? w : -w)).toFixed(1)} ${(y + random() * 1.5).toFixed(1)}`; }
-  return `<svg class="lead" viewBox="0 0 32 32" aria-hidden="true"><path pathLength="1" d="${d}"/></svg>`;
-}
-
 export class Sheet {
   constructor(root, time, sound) {
-    this.root = root; this.time = time; this.sound = sound; this.body = root.querySelector('.body'); this.bar = root.querySelector('.time'); this.left = this.bar.firstElementChild;
+    this.root = root; this.time = time; this.sound = sound; this.body = root.querySelector('.body'); this.bar = root.querySelector('.time'); this.left = this.bar.firstElementChild; this.hint = root.querySelector('.keys'); this.around = root.parentElement.querySelector('#shouts');
     this.y = new Spring(1.15, 90, 13); this.tilt = new Spring(0, 60, 6); this.x = new Spring(0, 160, 9); this.slide = new Spring(0, 120, 15);
     this.keys = null; this.deadline = null;
     time.watchers.add(dt => this.step(dt));
+    // Laptop: letters or numbers choose, arrows move, Enter marks.
     addEventListener('keydown', e => {
       if (!this.keys || time.paused || e.ctrlKey || e.metaKey || e.altKey) return;
-      const k = e.key.toUpperCase(), i = LETTERS.includes(k) && k.length === 1 ? LETTERS.indexOf(k) : /^\d$/.test(k) ? +k - this.first : -1, b = this.keys[i];
+      const k = e.key.toUpperCase(), step = { ARROWRIGHT: 1, ARROWDOWN: 1, ARROWLEFT: -1, ARROWUP: -1 }[k];
+      if (step) { const n = this.keys.length, at = this.keys.indexOf(document.activeElement); e.preventDefault(); this.keys[at < 0 ? (step > 0 ? 0 : n - 1) : (at + step + n) % n].focus(); return; }
+      const i = this.letters && k.length === 1 && LETTERS.includes(k) ? LETTERS.indexOf(k) : /^\d$/.test(k) ? +k - this.first : -1, b = this.keys[i];
       if (b) { e.preventDefault(); b.click(); }
     });
   }
@@ -30,6 +28,10 @@ export class Sheet {
   up() { this.root.classList.remove('down'); this.y.goal = 0; this.tilt.v += (Math.random() - 0.5) * 40; this.sound.play('page', null, 0.5); }
   down() { this.y.goal = 1.15; this.root.classList.add('down'); this.keys = null; this.deadline = null; this.bar.hidden = true; }
   shake(power = 1) { if (calmMotion.matches) return; this.x.v += (Math.random() < 0.5 ? -1 : 1) * 620 * power; this.tilt.v += (Math.random() - 0.5) * 90 * power; this.y.v -= 1.1 * power; }
+  // A noise you can see, for when the sound is off.
+  shout(word) {
+    const s = el('span', '', word), left = this.side = !this.side; s.style.cssText = `${left ? 'left' : 'right'}:${2 + Math.random() * 9}%;top:${18 + Math.random() * 30}%;rotate:${(left ? -1 : 1) * (4 + Math.random() * 10)}deg`; this.around.append(s); setTimeout(() => s.remove(), 1500);
+  }
   // Slides the old page out and the new one in.
   put(...nodes) {
     this.keys = null; this.body.replaceChildren(...nodes.filter(Boolean)); if (!calmMotion.matches) this.slide.x = 0.35; this.slide.goal = 0; this.slide.v = 0;
@@ -46,12 +48,12 @@ export class Sheet {
         };
         return b;
       });
-      wrap.replaceChildren(...all); this.keys = all; this.first = first;
+      wrap.replaceChildren(...all); this.keys = all; this.first = first; this.letters = !!labels[0].html;
     });
   }
   // One exam question. limit is in seconds, or null for no clock.
   async ask(q, { n, of, limit = null, dry = 0 }) {
-    this.asked = q;
+    this.asked = q; this.hint.textContent = 'A  B  C  D  answer    Esc  pauses';
     const count = el('div', 'count', Array.from({ length: of }, (_, i) => `<i class="${i < n ? 'past' : i === n ? 'now' : ''}"></i>`).join('')); count.setAttribute('aria-label', `Question ${n + 1} of ${of}`); count.setAttribute('role', 'img');
     const ask = el('div', `ask${q.art ? ' art' : ''}${(q.text || '').length > 26 ? ' long' : ''}`, `${q.art || ''}${q.text ? `<p>${q.text}</p>` : ''}`), wrap = el('div', `options${q.drawn ? ' drawn' : ''}`);
     this.put(count, ask, wrap);
@@ -67,17 +69,17 @@ export class Sheet {
   }
   // A 0 to max row. Low and high are the words at the ends.
   async scale(title, max, low, high) {
-    this.bar.hidden = true; this.deadline = null;
-    const wrap = el('div', 'scale'); wrap.style.setProperty('--n', max + 1);
+    this.bar.hidden = true; this.deadline = null; this.hint.textContent = '←  →  and Enter, or type the number';
+    const wrap = el('div', 'scale'); wrap.style.setProperty('--n', max + 1); wrap.style.setProperty('--half', Math.ceil((max + 1) / 2));
     this.put(el('p', 'title', title), wrap, low ? el('div', 'ends', `<span>${low}</span><span>${high}</span>`) : null);
     const v = await Promise.race([this.bubbles(wrap, Array.from({ length: max + 1 }, (_, i) => ({ mark: i, name: `${i} of ${max}` })), { first: 0 }), this.time.wait(1e6)]);
     await this.time.wait(0.35); return v;
   }
   // Big buttons. Each: { id, html, note }
   async pick(title, items, cls = '') {
-    this.bar.hidden = true; this.deadline = null;
+    this.bar.hidden = true; this.deadline = null; this.hint.textContent = items.length > 1 ? '←  →  and Enter' : 'Enter';
     const wrap = el('div', `picks ${cls}`), choice = new Promise(done => { for (const it of items) { const b = el('button', it.main ? 'pick main' : 'pick', it.html); b.type = 'button'; b.dataset.touch = ''; if (it.done) b.classList.add('done'); b.onclick = () => done(it.id); wrap.append(b); } });
-    this.put(title ? (typeof title === 'string' ? el('p', 'title', title) : title) : null, wrap);
+    this.put(title ? (typeof title === 'string' ? el('p', 'title', title) : title) : null, wrap); this.keys = [...wrap.children]; this.first = 1; this.letters = false; if (items.length === 1 && matchMedia('(pointer:fine)').matches) wrap.firstElementChild.focus({ preventScroll: true });
     return Promise.race([choice, this.time.wait(1e6)]);
   }
   // Two rows of bubbles: what you feared and what happened.

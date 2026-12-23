@@ -2,78 +2,106 @@
 <html lang="en">
 <head>
 <meta charset="utf-8">
+<script>if(/^#(map|pick|lab)/.test(location.hash))location.replace('play.html'+location.search+location.hash)</script>
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <title>Exam Anxiety Trainer: have your worst exam here</title>
 <meta name="description" content="Sit the worst exam of your life in a 3D exam hall, and find out which pressure really costs you marks.">
-<meta name="theme-color" content="#9fc4b4">
+<meta name="author" content="Amogh Sai Krishnan">
+<meta name="theme-color" content="#a9cbb8">
 <meta property="og:title" content="Have your worst exam here">
-<meta property="og:description" content="Ring the bell. Find out which pressure really costs you marks.">
+<meta property="og:description" content="Scary isn’t the same as costly. Find out which pressure really takes your marks.">
 <meta property="og:image" content="https://amogh-code.github.io/exam-anxiety-trainer/shots/hall.jpg">
 <meta property="og:url" content="https://amogh-code.github.io/exam-anxiety-trainer/">
+<meta property="og:type" content="website">
 <meta name="twitter:card" content="summary_large_image">
-<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'><path d='M10 9 16 1l6 8' fill='none' stroke='%234a3524' stroke-width='2'/><circle cx='16' cy='19' r='12' fill='%23c98f2e'/><circle cx='16' cy='19' r='8.5' fill='none' stroke='%23845714' stroke-width='1.5'/></svg>">
+<link rel="icon" href="icon.svg" type="image/svg+xml">
 <link rel="preload" href="assets/fonts/khand-latin-700.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="src/style.css">
-<script type="module" src="src/main.js"></script>
+<link rel="stylesheet" href="src/paint.css">
+<link rel="stylesheet" href="src/map.css">
+<link rel="stylesheet" href="src/start.css">
+<script type="module" src="src/start.js"></script>
 </head>
 <body>
 <main>
-  <section id="stage" class="plain" aria-label="The exam hall">
-    <canvas id="hall" data-busy aria-hidden="true"></canvas>
-    <h1 id="wall" aria-live="polite">Ring the bell.</h1>
-    <button id="bell" aria-label="Ring the bell"><i></i></button>
-    <div id="sheet" class="down"><div class="paper"><div class="time" hidden><i></i></div><div class="body"></div></div></div>
-    <div id="dark" aria-hidden="true"></div>
-    <div id="tabs">
-      <button id="quiet" data-touch aria-pressed="false" aria-label="Sound off"><svg viewBox="0 0 24 24"><path d="M4 9.5h4l5-4v13l-5-4H4z"/><path class="wave" d="M16 9c1.6 1.7 1.6 4.3 0 6M18.6 6.6c3 3 3 7.8 0 10.8"/><path class="cross" d="m16.5 9.5 5 5m0-5-5 5"/></svg></button>
-      <button id="leave" data-touch hidden>Leave</button>
+<header id="top">
+  <div class="ticket" id="ticket">
+    <svg class="string" viewBox="0 0 100 20" preserveAspectRatio="none" aria-hidden="true"><path d="M0 21 50 1 100 21" vector-effect="non-scaling-stroke"/></svg>
+    <div class="main">
+      <div class="photo">
+        <video id="film" poster="start/hall.webp" muted loop playsinline preload="metadata" width="1120" height="700" aria-label="The bell rings and students drop into their seats. The invigilator stares, every head turns and the power goes. Then the result: you said 2, you got 5."><source src="start/hall-s.mp4" media="(max-width:820px)" type="video/mp4"><source src="start/hall.mp4" type="video/mp4"></video>
+        <ol id="acts">
+          <li class="on"><button type="button"><i>1</i><span>Ring the bell</span></button></li>
+          <li><button type="button"><i>2</i><span>Sit your worst exam</span></button></li>
+          <li><button type="button"><i>3</i><span>See what it cost</span></button></li>
+        </ol>
+      </div>
+      <div class="words">
+        <h1>Exam Anxiety Trainer</h1>
+        <p class="is">Exam anxiety is the racing heart and blank mind that arrive with the question paper.</p>
+        <dl>
+          <div><dt>Our take</dt><dd>Scary isn’t the same as costly. Find out which fear really takes your marks.</dd></div>
+          <div><dt>You leave with</dt><dd>A map of scary against costly.</dd></div>
+        </dl>
+      </div>
     </div>
-    <div id="pause" hidden><button data-touch>Carry on</button></div>
-  </section>
+    <div class="stub" id="stub">
+      <a class="go" id="go" href="play.html" draggable="false">Start</a>
+      <span class="enter">or press Enter</span>
+      <ul><li>About 5 minutes</li><li>Phone or laptop</li><li>No sign-up</li></ul>
+      <a class="skip" id="skip" href="play.html#pick">Skip to one pressure</a>
+    </div>
+  </div>
+</header>
 
-  <section id="map" aria-label="Your pressure map">
-    <h2 id="finding">Scary isn’t the same as costly.</h2>
-    <figure id="chart"></figure>
-    <div id="again"></div>
-  </section>
+<section class="what">
+  <div>
+    <h2>What is exam anxiety?</h2>
+    <p>Worry before a test. Your body gets ready to run, and all you have to do is sit.</p>
+  </div>
+  <div class="guess" id="guess">
+    <h3>Two students know the same. One is far more nervous. Who scores lower?</h3>
+    <div class="marks">
+      <button type="button" data-touch><i>A</i><span>The nervous one</span></button>
+      <button type="button" data-touch><i>B</i><span>The calm one</span></button>
+      <button type="button" data-touch data-right><i>C</i><span>Neither, on average</span></button>
+    </div>
+    <div class="told" id="told" aria-live="polite" hidden>
+      <p><i class="yes"></i>What they had learned counted.</p>
+      <p><i></i>Their nerves added nothing.</p>
+      <small>One exam, 309 medical students. <a href="https://www.uni-trier.de/fileadmin/fb1/prof/PSY/SUK/Theobald_et_al._-_2022_-_Test_Anxiety_Does_Not_Predict_Exam_Performance_Whe.pdf">Theobald and others, 2022</a></small>
+    </div>
+  </div>
+</section>
 
-  <section id="fine">
-    <details>
-      <summary data-touch>How it works</summary>
-      <p>You answer a few quick questions in peace, then the same kinds under pressure. The two are compared.</p>
-      <p>The sum behind it is a small Bayesian model, written from scratch, that runs in your browser. It allows for lucky guesses, for getting better with practice, and for how few answers it has. That is why every mark on the map is a smear and not a point.</p>
-      <p>The clock learns your calm speed, gives you 10% less, then tightens after three right in a row and loosens after three wrong. The rivals, their ranks and the invigilator’s interest in you are invented.</p>
-      <p>Nothing you do here leaves this page.</p>
-    </details>
-    <details>
-      <summary data-touch>Where it falls short</summary>
-      <p>One sitting is a hint, not a verdict. In tests with 120 made-up students who lost about 20 marks to one pressure, it picked the right one out of five about half the time. Guessing would get it one time in five.</p>
-      <p>It plays safe: a big cost usually shows up smaller than it is.</p>
-      <p>It was also run on real answers from 17 people who did a task calmly and in a hurry. On 8 of them kept aside, the true cost fell inside its 80% range 74% of the time. That task was words on a screen, not an exam.</p>
-      <p>Nobody has tested whether a visit to this hall helps in a real one. It isn’t treatment.</p>
-    </details>
-    <details>
-      <summary data-touch>Where it comes from</summary>
-      <ul>
-        <li><a href="https://www.jpn.ca/content/30/5/319.full.pdf">The Montreal Imaging Stress Task</a>, for the clock and the fake ranks. Dedovic and others, 2005.</li>
-        <li><a href="https://www.uni-trier.de/fileadmin/fb1/prof/PSY/SUK/Theobald_et_al._-_2022_-_Test_Anxiety_Does_Not_Predict_Exam_Performance_Whe.pdf">309 medical students</a> before a big exam. Theobald and others, 2022.</li>
-        <li><a href="https://repository.essex.ac.uk/26305/">Practising under pressure</a>, 14 studies in sport and policing. Low and others, 2021.</li>
-        <li><a href="https://discovery.ucl.ac.uk/id/eprint/10177686/1/Shanks_Frequent%20Tests%20&%20TA-R2.PDF">Practice tests and nerves</a>. Yang and others, 2023.</li>
-        <li><a href="https://pmc.ncbi.nlm.nih.gov/articles/PMC4114726">Checking a fear against what happened</a>. Craske and others, 2014.</li>
-        <li><a href="https://pmc.ncbi.nlm.nih.gov/articles/PMC9873947">The breath</a>. Balban and others, 2023. It lifted mood more than meditation did, but was no better for anxiety.</li>
-        <li><a href="https://github.com/rtdists/rtdists">The calm and hurried answers</a> used to check the sums. Wagenmakers and others, 2008.</li>
-      </ul>
-    </details>
-    <p class="help">If it ever feels like too much, <a href="tel:14416">call 14416</a>. Tele-MANAS, India, free, day and night.</p>
-  </section>
+<section class="do">
+  <h2>What you do</h2>
+  <ol id="steps">
+    <li class="on"><a href="play.html"><picture><source media="(max-width:820px),(max-width:950px) and (max-height:480px)" srcset="start/1-p.webp"><img src="start/1.webp" width="1200" height="750" loading="lazy" alt="The answer sheet asks how many of 8 you will get. The 2 is filled in."></picture><b>Guess your score</b></a></li>
+    <li><a href="play.html"><picture><source media="(max-width:820px),(max-width:950px) and (max-height:480px)" srcset="start/2-p.webp"><img src="start/2.webp" width="1200" height="750" loading="lazy" alt="A sum on a pink answer sheet while the invigilator stands over you."></picture><b>Sit your worst exam</b></a></li>
+    <li><a href="play.html"><picture><source media="(max-width:820px),(max-width:950px) and (max-height:480px)" srcset="start/3-p.webp"><img src="start/3.webp" width="1200" height="750" loading="lazy" alt="Two rows of bubbles: you said 2, you got 5."></picture><b>See what really happened</b></a></li>
+  </ol>
+</section>
 
-  <section id="floor">
-    <now-you-know>
-      <p>Guessing the worst first, then checking what really happened, is one way therapists shrink a fear.</p>
-      <p>Among 309 medical students, nerves didn’t predict the exam mark once you knew how much each one had learned.</p>
-      <p>Tell a friend: practice tests don’t only teach you. Across studies, students who took them were less anxious about exams.</p>
-    </now-you-know>
-  </section>
+<section class="get" id="map">
+  <h2>You leave with your own map</h2>
+  <p>This student is made up.</p>
+  <figure id="chart"></figure>
+</section>
+
+<section class="trust">
+  <h2>How far to trust it</h2>
+  <div class="halves">
+    <div><b>Checked</b><p>On 8 real people doing a task in a hurry, the true cost fell inside its range 3 times in 4.</p></div>
+    <div class="no"><b>Not checked</b><p>Whether this helps on the day. Nobody has tested that, and it isn’t treatment.</p></div>
+  </div>
+  <a class="more" href="how.html">How it works, and what it can’t tell you</a>
+</section>
+
+<section class="last">
+  <h2>Have your worst exam here.</h2>
+  <a class="go" href="play.html" data-touch>Start</a>
+  <p>If it ever feels like too much, <a href="tel:14416">call 14416</a>. <span class="one">Tele-MANAS</span>, India, free, day and night.</p>
+</section>
 </main>
 <script src="https://amogh-code.github.io/signature.js" defer></script>
 </body>

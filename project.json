@@ -6,6 +6,7 @@
     "It finds out whether pressure costs you marks at all, and which kind does it: the clock, being watched, rivals, high stakes or noise.",
     "You say how badly it will go, sit it, and then see what really happened."
   ],
+  "play": "play.html",
   "pictures": [
     { "src": "shots/hall.jpg", "say": "Ring the bell and the hall fills up" },
     { "src": "shots/watched.jpg", "say": "She stands there. Then every head turns" },
@@ -14,15 +15,16 @@
     { "src": "shots/map.jpg", "say": "How tense you felt against marks lost" }
   ],
   "use": [
-    "Ring the bell and answer six quick questions in peace.",
+    "Tear off the stub to go in. Ring the bell and answer six quick questions in peace.",
     "Guess how many you'll get in the worst exam ever. Ring it again and sit it.",
     "Breathe with the hall. Then see your guess next to your marks.",
-    "Try one pressure at a time to fill in your map."
+    "Try one pressure at a time to fill in your map. It stays in your browser, and one button clears it."
   ],
   "built": [
     "The sum behind it is a small Bayesian model written from scratch. It allows for lucky guesses, for practice, and for how few answers it has.",
     "Checked on real answers from people who did a word task calmly and in a hurry. On 8 people kept aside, the true cost fell inside its 80% range 74% of the time.",
     "The hall's light was worked out in advance twice, once for the sun and once for tube lights. The page mixes them, so the power can really go out.",
+    "With the sound off, every cough and thud shows up as a word instead.",
     "The bell rings at the notes a round metal plate makes. The rivals and their ranks are made up, and it tells you so afterwards."
   ],
   "stack": [

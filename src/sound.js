@@ -4,9 +4,10 @@ const CLIPS = ['chair1', 'chair2', 'chair3', 'cough1', 'cough2', 'throat1', 'thr
 const PLATE = [[1, 1, 4.6], [1.73, 0.55, 3.4], [2.33, 0.8, 2.8], [3.91, 0.34, 1.7], [4.11, 0.42, 1.5], [6.3, 0.22, 0.8], [6.71, 0.2, 0.7], [9.2, 0.12, 0.35]];
 
 export class Sound {
-  constructor() { this.on = true; this.clips = {}; this.beds = {}; }
-  // Browsers only allow sound after a touch, so this runs on the first strike.
+  constructor() { this.on = false; this.clips = {}; this.beds = {}; }
+  // Off until someone turns it on. Browsers also want a touch first.
   wake() {
+    if (!this.on) return;
     if (this.ctx) { this.ctx.resume?.(); return; }
     const C = window.AudioContext || window.webkitAudioContext; if (!C) return;
     const c = this.ctx = new C(), n = Math.floor(c.sampleRate * 1.9), tail = c.createBuffer(2, n, c.sampleRate);
@@ -18,7 +19,7 @@ export class Sound {
       try { const r = await fetch(new URL(`../assets/sound/${name}.mp3`, import.meta.url)); this.clips[name] = await c.decodeAudioData(await r.arrayBuffer()); } catch { /* a missing clip is silence, not a failure */ }
     })).then(() => { this.bed('room', 0.55); this.bed('fan', 0.35); });
   }
-  mute(off) { this.on = !off; if (this.out) this.out.gain.setTargetAtTime(this.on ? 0.9 : 0, this.ctx.currentTime, 0.05); }
+  turn(on) { this.on = on; this.wake(); if (this.out) this.out.gain.setTargetAtTime(this.on ? 0.9 : 0, this.ctx.currentTime, 0.05); }
   bed(name, level, seconds = 0.8) {
     if (!this.ctx) return;
     if (!this.beds[name]) {
