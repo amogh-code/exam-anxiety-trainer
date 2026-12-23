@@ -1,0 +1,53 @@
+{
+  "title": "Exam Anxiety Trainer",
+  "words": "Exam nerves",
+  "what": [
+    "An exam hall where you have your worst exam on purpose, so the real one can't surprise you.",
+    "It finds out whether pressure costs you marks at all, and which kind does it: the clock, being watched, rivals, high stakes or noise.",
+    "You say how badly it will go, sit it, and then see what really happened."
+  ],
+  "pictures": [
+    { "src": "shots/hall.jpg", "say": "Ring the bell and the hall fills up" },
+    { "src": "shots/watched.jpg", "say": "She stands there. Then every head turns" },
+    { "src": "shots/powercut.jpg", "say": "Question four. The power goes" },
+    { "src": "shots/result.jpg", "say": "What you feared, next to what happened" },
+    { "src": "shots/map.jpg", "say": "How tense you felt against marks lost" }
+  ],
+  "use": [
+    "Ring the bell and answer six quick questions in peace.",
+    "Guess how many you'll get in the worst exam ever. Ring it again and sit it.",
+    "Breathe with the hall. Then see your guess next to your marks.",
+    "Try one pressure at a time to fill in your map."
+  ],
+  "built": [
+    "The sum behind it is a small Bayesian model written from scratch. It allows for lucky guesses, for practice, and for how few answers it has.",
+    "Checked on real answers from people who did a word task calmly and in a hurry. On 8 people kept aside, the true cost fell inside its 80% range 74% of the time.",
+    "The hall's light was worked out in advance twice, once for the sun and once for tube lights. The page mixes them, so the power can really go out.",
+    "The bell rings at the notes a round metal plate makes. The rivals and their ranks are made up, and it tells you so afterwards."
+  ],
+  "stack": [
+    { "name": "JavaScript", "why": "the model, the questions and the whole visit" },
+    { "name": "three.js", "why": "draws the hall, the students and the bell" },
+    { "name": "Blender Cycles", "why": "works out the light in the room beforehand" },
+    { "name": "Web Audio", "why": "places every cough and chair around you" },
+    { "name": "Node.js", "why": "runs the tests and the made-up students" }
+  ],
+  "research": [
+    { "text": "Dedovic and others (2005), the Montreal Imaging Stress Task. The rules for the clock and the idea of fake ranks.", "source": "Journal of Psychiatry and Neuroscience", "url": "https://www.jpn.ca/content/30/5/319.full.pdf" },
+    { "text": "Wagenmakers, Ratcliff, Gomez and McKoon (2008), calm and hurried answers from 17 people. Used to check the model.", "source": "rtdists data package", "url": "https://github.com/rtdists/rtdists" },
+    { "text": "Theobald and others (2022), 309 medical students. Nerves didn't predict the exam mark once knowledge was counted.", "source": "University of Trier", "url": "https://www.uni-trier.de/fileadmin/fb1/prof/PSY/SUK/Theobald_et_al._-_2022_-_Test_Anxiety_Does_Not_Predict_Exam_Performance_Whe.pdf" },
+    { "text": "Low and others (2021), 14 studies of practising under pressure in sport and policing. The reason to rehearse the bad day.", "source": "University of Essex", "url": "https://repository.essex.ac.uk/26305/" },
+    { "text": "Craske and others (2014), on checking a fear against what happened. The reason you guess first.", "source": "PubMed Central", "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC4114726" },
+    { "text": "Balban and others (2023), the double breath in and long breath out. It lifted mood more than meditation, but was no better for anxiety.", "source": "PubMed Central", "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC9873947" }
+  ],
+  "limits": [
+    "One sitting is a hint, not a verdict. Big costs usually show up smaller than they are.",
+    "The real data is a word task and only tests hurrying. The other four pressures were checked on made-up students only.",
+    "Nobody has tested whether it helps in a real exam. It isn't treatment."
+  ],
+  "know": [
+    "Guessing the worst first, then checking what really happened, is one way therapists shrink a fear.",
+    "Among 309 medical students, nerves didn't predict the exam mark once you knew how much each one had learned.",
+    "Practice tests don't only teach you. Across studies, students who took them were less anxious about exams."
+  ]
+}

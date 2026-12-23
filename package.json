@@ -1,0 +1,15 @@
+{
+  "name": "exam-anxiety-trainer",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "description": "Have your worst exam here. A 3D exam hall that measures what pressure costs you.",
+  "author": "Amogh Sai Krishnan",
+  "license": "MIT",
+  "scripts": {
+    "test": "node --test test/*.test.js",
+    "start": "npx --yes serve -l 4173 .",
+    "vendor": "esbuild vendor/entry.js --bundle --minify --format=esm --legal-comments=inline --outfile=vendor/three.js"
+  },
+  "devDependencies": { "esbuild": "^0.25.0", "three": "0.188.0" }
+}

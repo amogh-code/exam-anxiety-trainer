@@ -1,0 +1,80 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Exam Anxiety Trainer: have your worst exam here</title>
+<meta name="description" content="Sit the worst exam of your life in a 3D exam hall, and find out which pressure really costs you marks.">
+<meta name="theme-color" content="#9fc4b4">
+<meta property="og:title" content="Have your worst exam here">
+<meta property="og:description" content="Ring the bell. Find out which pressure really costs you marks.">
+<meta property="og:image" content="https://amogh-code.github.io/exam-anxiety-trainer/shots/hall.jpg">
+<meta property="og:url" content="https://amogh-code.github.io/exam-anxiety-trainer/">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'><path d='M10 9 16 1l6 8' fill='none' stroke='%234a3524' stroke-width='2'/><circle cx='16' cy='19' r='12' fill='%23c98f2e'/><circle cx='16' cy='19' r='8.5' fill='none' stroke='%23845714' stroke-width='1.5'/></svg>">
+<link rel="preload" href="assets/fonts/khand-latin-700.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="src/style.css">
+<script type="module" src="src/main.js"></script>
+</head>
+<body>
+<main>
+  <section id="stage" class="plain" aria-label="The exam hall">
+    <canvas id="hall" data-busy aria-hidden="true"></canvas>
+    <h1 id="wall" aria-live="polite">Ring the bell.</h1>
+    <button id="bell" aria-label="Ring the bell"><i></i></button>
+    <div id="sheet" class="down"><div class="paper"><div class="time" hidden><i></i></div><div class="body"></div></div></div>
+    <div id="dark" aria-hidden="true"></div>
+    <div id="tabs">
+      <button id="quiet" data-touch aria-pressed="false" aria-label="Sound off"><svg viewBox="0 0 24 24"><path d="M4 9.5h4l5-4v13l-5-4H4z"/><path class="wave" d="M16 9c1.6 1.7 1.6 4.3 0 6M18.6 6.6c3 3 3 7.8 0 10.8"/><path class="cross" d="m16.5 9.5 5 5m0-5-5 5"/></svg></button>
+      <button id="leave" data-touch hidden>Leave</button>
+    </div>
+    <div id="pause" hidden><button data-touch>Carry on</button></div>
+  </section>
+
+  <section id="map" aria-label="Your pressure map">
+    <h2 id="finding">Scary isn’t the same as costly.</h2>
+    <figure id="chart"></figure>
+    <div id="again"></div>
+  </section>
+
+  <section id="fine">
+    <details>
+      <summary data-touch>How it works</summary>
+      <p>You answer a few quick questions in peace, then the same kinds under pressure. The two are compared.</p>
+      <p>The sum behind it is a small Bayesian model, written from scratch, that runs in your browser. It allows for lucky guesses, for getting better with practice, and for how few answers it has. That is why every mark on the map is a smear and not a point.</p>
+      <p>The clock learns your calm speed, gives you 10% less, then tightens after three right in a row and loosens after three wrong. The rivals, their ranks and the invigilator’s interest in you are invented.</p>
+      <p>Nothing you do here leaves this page.</p>
+    </details>
+    <details>
+      <summary data-touch>Where it falls short</summary>
+      <p>One sitting is a hint, not a verdict. In tests with 120 made-up students who lost about 20 marks to one pressure, it picked the right one out of five about half the time. Guessing would get it one time in five.</p>
+      <p>It plays safe: a big cost usually shows up smaller than it is.</p>
+      <p>It was also run on real answers from 17 people who did a task calmly and in a hurry. On 8 of them kept aside, the true cost fell inside its 80% range 74% of the time. That task was words on a screen, not an exam.</p>
+      <p>Nobody has tested whether a visit to this hall helps in a real one. It isn’t treatment.</p>
+    </details>
+    <details>
+      <summary data-touch>Where it comes from</summary>
+      <ul>
+        <li><a href="https://www.jpn.ca/content/30/5/319.full.pdf">The Montreal Imaging Stress Task</a>, for the clock and the fake ranks. Dedovic and others, 2005.</li>
+        <li><a href="https://www.uni-trier.de/fileadmin/fb1/prof/PSY/SUK/Theobald_et_al._-_2022_-_Test_Anxiety_Does_Not_Predict_Exam_Performance_Whe.pdf">309 medical students</a> before a big exam. Theobald and others, 2022.</li>
+        <li><a href="https://repository.essex.ac.uk/26305/">Practising under pressure</a>, 14 studies in sport and policing. Low and others, 2021.</li>
+        <li><a href="https://discovery.ucl.ac.uk/id/eprint/10177686/1/Shanks_Frequent%20Tests%20&%20TA-R2.PDF">Practice tests and nerves</a>. Yang and others, 2023.</li>
+        <li><a href="https://pmc.ncbi.nlm.nih.gov/articles/PMC4114726">Checking a fear against what happened</a>. Craske and others, 2014.</li>
+        <li><a href="https://pmc.ncbi.nlm.nih.gov/articles/PMC9873947">The breath</a>. Balban and others, 2023. It lifted mood more than meditation did, but was no better for anxiety.</li>
+        <li><a href="https://github.com/rtdists/rtdists">The calm and hurried answers</a> used to check the sums. Wagenmakers and others, 2008.</li>
+      </ul>
+    </details>
+    <p class="help">If it ever feels like too much, <a href="tel:14416">call 14416</a>. Tele-MANAS, India, free, day and night.</p>
+  </section>
+
+  <section id="floor">
+    <now-you-know>
+      <p>Guessing the worst first, then checking what really happened, is one way therapists shrink a fear.</p>
+      <p>Among 309 medical students, nerves didn’t predict the exam mark once you knew how much each one had learned.</p>
+      <p>Tell a friend: practice tests don’t only teach you. Across studies, students who took them were less anxious about exams.</p>
+    </now-you-know>
+  </section>
+</main>
+<script src="https://amogh-code.github.io/signature.js" defer></script>
+</body>
+</html>
