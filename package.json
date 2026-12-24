@@ -8,6 +8,7 @@
   "license": "MIT",
   "scripts": {
     "test": "node --test test/*.test.js",
+    "build": "python3 tools/pages.py && node tools/stamp.mjs",
     "start": "npx --yes serve -l 4173 .",
     "vendor": "esbuild vendor/entry.js --bundle --minify --format=esm --legal-comments=inline --outfile=vendor/three.js"
   },

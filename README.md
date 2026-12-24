@@ -2,7 +2,7 @@
 
 **Have your worst exam here.** Ring the bell, sit in a 3D exam hall, and find out which pressure really costs you marks: the clock, being watched, rivals, high stakes or noise.
 
-**Live: https://amogh-code.github.io/exam-anxiety-trainer/** · [the hall](https://amogh-code.github.io/exam-anxiety-trainer/play.html) · [how it works](https://amogh-code.github.io/exam-anxiety-trainer/how.html)
+**Live: https://amogh-code.github.io/exam-anxiety-trainer/** · [the hall](https://amogh-code.github.io/exam-anxiety-trainer/play.html) · [product](https://amogh-code.github.io/exam-anxiety-trainer/product.html) · [about](https://amogh-code.github.io/exam-anxiety-trainer/about.html) · [how it’s made](https://amogh-code.github.io/exam-anxiety-trainer/made.html)
 
 ![The hall](shots/hall.jpg)
 
@@ -14,9 +14,13 @@ On a laptop: Enter rings the bell, A to D or the arrows answer, M is sound, Esc 
 
 ## The pages
 
-- **`index.html`** is the start: a hall ticket whose stub tears off.
-- **`play.html`** is the exam hall and your map.
-- **`how.html`** is the method, what was checked, what was not, and the sources.
+- **`index.html`** is Home: a hall ticket whose stub tears off.
+- **`product.html`** is an identity parade of five pressures, then real pictures of the visit.
+- **`about.html`** is why it exists, its own marksheet, and what it can't do.
+- **`made.html`** is the live hall on a switchboard, the real sum on two rows of bubbles, the bell taken apart, the checks, the trade-offs and the sources.
+- **`play.html`** is the exam hall and your map. `play.html#clock` (or `#eyes`, `#rivals`, `#stakes`, `#racket`) opens one pressure.
+
+`how.html` only sends old links on. The four pages share one menu, an answer slip with four bubbles, and are put together from `pages/` by `tools/pages.py`.
 
 ## How it works
 
@@ -63,11 +67,12 @@ Guessing would name the right one 20% of the time.
 
 ```
 python3 -m http.server     # then open http://localhost:8000
+npm run build              # after a change: puts the pages together and stamps a version on every script and style
 npm install && npm test    # the engine and question tests
 node check/pretend.mjs     # the made-up students
 ```
 
-`check/real.py` fetches the published answers and `check/real.mjs` scores the engine on them.
+The pictures on the pages come from `tools/pictures.mjs`, which plays a real visit and photographs it. `check/real.py` fetches the published answers and `check/real.mjs` scores the engine on them.
 
 ## Credits
 

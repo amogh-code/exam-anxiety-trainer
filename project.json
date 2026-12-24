@@ -1,12 +1,12 @@
 {
   "title": "Exam Anxiety Trainer",
   "words": "Exam nerves",
-  "line": "Have your worst exam on purpose, so the real one can’t surprise you.",
+  "line": "Have your worst exam on purpose, and see which pressure costs you marks.",
   "section": "mind",
   "wow": 2,
   "what": [
-    "An exam hall where you have your worst exam on purpose, so the real one can't surprise you.",
-    "It finds out whether pressure costs you marks at all, and which kind does it: the clock, being watched, rivals, high stakes or noise.",
+    "A pretend exam hall where you have your worst exam on purpose.",
+    "It helps you spot whether pressure costs you marks at all, and which kind does it: the clock, being watched, rivals, high stakes or noise.",
     "You say how badly it will go, sit it, and then see what really happened."
   ],
   "play": "play.html",

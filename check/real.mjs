@@ -11,7 +11,7 @@ const kinds = [...new Set(rows.map(r => r.k))], hard = {};
 for (const k of kinds) { const a = mean(rows.filter(r => r.k === k && !r.h).map(r => r.right)); hard[k] = -Math.log(Math.max(0.02, (a - 0.5) / Math.max(0.02, 1 - a))); }
 const mid = mean(Object.values(hard)); for (const k of kinds) hard[k] -= mid;
 
-// `node check/real.mjs real.csv dots` prints one visit's worth of answers from each person, first draw, nothing picked. It feeds the chart in how.html.
+// `node check/real.mjs real.csv dots` prints one visit's worth of answers from each person, first draw, nothing picked. It feeds the chart in made.html.
 const one = (p, calm, hurried, seed) => {
   const mine = rows.filter(r => r.p === p), a = mine.filter(r => !r.h), b = mine.filter(r => r.h), pick = (l, m) => Array.from({ length: m }, () => random.pick(l));
   const trials = random.shuffle([...pick(a, calm), ...pick(b, hurried)]).map(r => ({ pressure: r.h ? 'clock' : null, right: r.right, sec: r.sec * 12, difficulty: hard[r.k], usual: 0 }));

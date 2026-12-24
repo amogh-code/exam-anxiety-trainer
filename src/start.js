@@ -1,9 +1,9 @@
-// The start page: a film in three acts, one guess, and a stub that tears off.
-import { Spring, Clockwork, calmMotion, clamp } from './spring.js';
-import { scribble } from './scribble.js';
-import { createMap } from './map.js';
+// Home: a film in three acts, one guess, and a stub that tears off.
+import { Spring, Clockwork, calmMotion, clamp } from './spring.js?v=251890a6';
+import { scribble } from './scribble.js?v=251890a6';
+import { visited } from './slip.js?v=251890a6';
 
-const $ = id => document.getElementById(id), stub = $('stub'), go = $('go'), film = $('film');
+const $ = id => document.getElementById(id), stub = $('stub'), bar = document.querySelector('.slip'), thumb = bar.querySelector('.go'), skips = [...document.querySelectorAll('.skip')], go = $('go'), film = $('film');
 const phone = matchMedia('(max-width:820px),(max-width:950px) and (max-height:480px)');
 
 // ---------- the film: 3 s, 3.4 s and 3 s ----------
@@ -22,31 +22,29 @@ let last = performance.now(); (function loop(now) { time.tick(clamp((now - last)
 
 // ---------- tearing off the stub ----------
 let leaving = false;
-const ready = () => { if (ready.done) return; ready.done = true; for (const [href, as] of [['vendor/three.js', 'script'], ['assets/hall.glb', 'fetch']]) { const l = document.createElement('link'); l.rel = 'prefetch'; l.as = as; l.href = href; document.head.append(l); } };
-function tear(href) { if (leaving) return; leaving = true; ready(); if (calmMotion.matches) { location.href = href; return; } navigator.vibrate?.(20); stub.classList.remove('back'); stub.classList.add('torn'); sway.v -= 14; setTimeout(() => { location.href = href; }, 430); }
-addEventListener('pageshow', () => { leaving = false; stub.classList.remove('torn'); stub.style.transform = ''; });
-for (const a of [go, $('skip')]) a.addEventListener('click', e => { if (e.metaKey || e.ctrlKey || e.shiftKey || e.button) return; e.preventDefault(); if (!pulled) tear(a.href); });
-go.addEventListener('pointerenter', ready); go.addEventListener('pointerdown', ready);
+const ready = () => { if (ready.done) return; ready.done = true; for (const [href, as] of [['vendor/three.js?v=251890a6', 'script'], ['assets/hall.glb', 'fetch']]) { const l = document.createElement('link'); l.rel = 'prefetch'; l.as = as; l.href = href; document.head.append(l); } };
+function tear(href) { if (leaving) return; leaving = true; ready(); if (calmMotion.matches) { location.href = href; return; } navigator.vibrate?.(20); stub.classList.remove('back'); (phone.matches ? bar : stub).classList.add('torn'); sway.v -= 14; setTimeout(() => { location.href = href; }, 430); }
+addEventListener('pageshow', () => { leaving = false; stub.classList.remove('torn'); bar.classList.remove('torn'); stub.style.transform = ''; });
+for (const a of [go, thumb, ...skips]) a.addEventListener('click', e => { if (e.metaKey || e.ctrlKey || e.shiftKey || e.button) return; e.preventDefault(); if (!pulled) tear(a.href); });
+for (const a of [go, thumb]) { a.addEventListener('pointerenter', ready); a.addEventListener('pointerdown', ready); }
 let pull = null, pulled = false;
 stub.addEventListener('pointerdown', e => { pull = { x: e.clientX, y: e.clientY, id: e.pointerId }; pulled = false; stub.classList.remove('back'); });
 stub.addEventListener('pointermove', e => {
-  if (!pull || leaving) return; const dx = e.clientX - pull.x, dy = e.clientY - pull.y, far = phone.matches ? Math.max(0, dy) : Math.max(0, dx + dy * 0.5);
+  if (!pull || leaving) return; const dx = e.clientX - pull.x, dy = e.clientY - pull.y, far = Math.max(0, dx + dy * 0.5);
   if (far > 8 && !pulled) { pulled = true; stub.setPointerCapture(pull.id); }
-  if (pulled) stub.style.transform = phone.matches ? `translateY(${far * 0.6}px) rotate(${far * 0.02}deg)` : `translate(${dx * 0.4}px,${Math.max(0, dy) * 0.4}px) rotate(${clamp(far * 0.05, 0, 12)}deg)`; pull.far = far;
+  if (pulled) stub.style.transform = `translate(${dx * 0.4}px,${Math.max(0, dy) * 0.4}px) rotate(${clamp(far * 0.05, 0, 12)}deg)`; pull.far = far;
 });
-const drop = () => { if (!pull) return; const far = pull.far || 0; pull = null; if (!pulled) return; if (far > (phone.matches ? 46 : 80)) tear(go.href); else { stub.classList.add('back'); stub.style.transform = ''; } setTimeout(() => { pulled = false; }, 0); };
+const drop = () => { if (!pull) return; const far = pull.far || 0; pull = null; if (!pulled) return; if (far > 80) tear(go.href); else { stub.classList.add('back'); stub.style.transform = ''; } setTimeout(() => { pulled = false; }, 0); };
 stub.addEventListener('pointerup', drop); stub.addEventListener('pointercancel', drop);
 addEventListener('keydown', e => { if (e.key === 'Enter' && !e.repeat && !/^(A|BUTTON|SUMMARY)$/.test(document.activeElement?.tagName) && !document.activeElement?.closest?.('.blob')) { e.preventDefault(); tear(go.href); } });
 
-// ---------- someone who has been here before ----------
-try { if (Object.keys(JSON.parse(localStorage.getItem('exam-hall'))?.tense || {}).length) { $('skip').textContent = 'Welcome back. To your map'; $('skip').href = 'play.html#map'; } } catch { /* first visit */ }
+if (visited()) for (const a of skips) { a.textContent = 'Welcome back. To your map'; a.href = 'play.html#map'; }
 
 // ---------- one guess ----------
 const marks = [...document.querySelectorAll('.marks button')];
 marks.forEach(b => { b.onclick = () => { b.classList.add('mine'); b.firstElementChild.insertAdjacentHTML('beforeend', scribble()); b.parentElement.classList.add('done'); marks.forEach(o => { o.disabled = true; }); $('told').hidden = false; }; });
 
-// ---------- three steps: point at one and its picture comes up ----------
-const steps = [...$('steps').children];
-steps.forEach(l => { const on = () => steps.forEach(o => o.classList.toggle('on', o === l)); l.addEventListener('pointerenter', on); l.addEventListener('focusin', on); });
-
-createMap($('chart'), time);
+// ---------- three sheets on a string: each shows its second picture when you point at it, or, on a phone, as it passes ----------
+const sheets = [...document.querySelectorAll('.hung a')];
+if (matchMedia('(hover:hover)').matches) for (const a of sheets) { const on = v => () => a.classList.toggle('shown', v); a.addEventListener('pointerenter', on(true)); a.addEventListener('pointerleave', on(false)); a.addEventListener('focus', on(true)); a.addEventListener('blur', on(false)); }
+else { const seen = new IntersectionObserver(es => es.forEach(e => e.target.classList.toggle('shown', e.isIntersecting)), { rootMargin: '-46% 0px -34% 0px' }); for (const a of sheets) seen.observe(a); }

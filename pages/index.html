@@ -1,0 +1,73 @@
+title: Exam Anxiety Trainer: have your worst exam here
+what: A pretend 3D exam hall that helps you spot which pressure costs you marks.
+styles: paint slip start
+script: start
+---
+<main>
+<header id="top">
+  <div class="ticket" id="ticket">
+    <svg class="string" viewBox="0 0 100 20" preserveAspectRatio="none" aria-hidden="true"><path d="M0 21 50 1 100 21" vector-effect="non-scaling-stroke"/></svg>
+    <div class="main">
+      <h1>Have your worst exam here.</h1>
+      <div class="photo">
+        <video id="film" poster="start/hall.webp" muted loop playsinline preload="metadata" width="1120" height="700" aria-label="The bell rings and students drop into their seats. The invigilator stares, every head turns and the power goes. Then the result: you said 2, you got 5."><source src="start/hall-s.mp4" media="(max-width:820px)" type="video/mp4"><source src="start/hall.mp4" type="video/mp4"></video>
+        <ol id="acts">
+          <li class="on"><button type="button"><i>1</i><span>Ring the bell</span></button></li>
+          <li><button type="button"><i>2</i><span>Sit your worst exam</span></button></li>
+          <li><button type="button"><i>3</i><span>See what it cost</span></button></li>
+        </ol>
+      </div>
+      <div class="words">
+        <p class="is">Exam Anxiety Trainer is a pretend exam hall that helps you spot which pressure costs you marks.</p>
+        <dl>
+          <div><dt>Our take</dt><dd>Scary isn’t the same as costly.</dd></div>
+          <div><dt>You leave with</dt><dd>A map of scary against costly.</dd></div>
+        </dl>
+        <a class="skip low" href="play.html#pick">Skip to one pressure</a>
+      </div>
+    </div>
+    <div class="stub" id="stub">
+      <a class="go" id="go" data-first href="play.html" draggable="false">Start</a>
+      <span class="enter">or press Enter</span>
+      <ul><li>About 5 minutes</li><li>Phone or laptop</li><li>No sign-up</li></ul>
+      <a class="skip" id="skip" href="play.html#pick">Skip to one pressure</a>
+    </div>
+  </div>
+</header>
+
+<section class="what page">
+  <div>
+    <h2>What is exam anxiety?</h2>
+    <p>Worry before a test. Your body gets ready to run, and all you have to do is sit.</p>
+  </div>
+  <div class="guess" id="guess">
+    <h3>Two students know the same. One is far more nervous. Who scores lower?</h3>
+    <div class="marks">
+      <button type="button" data-touch><i>A</i><span>The nervous one</span></button>
+      <button type="button" data-touch><i>B</i><span>The calm one</span></button>
+      <button type="button" data-touch data-right><i>C</i><span>Neither, on average</span></button>
+    </div>
+    <div class="told" id="told" aria-live="polite" hidden>
+      <p><i class="yes"></i>What they had learned counted.</p>
+      <p><i></i>Their nerves added nothing.</p>
+      <small>One exam, 309 medical students. <a href="https://www.uni-trier.de/fileadmin/fb1/prof/PSY/SUK/Theobald_et_al._-_2022_-_Test_Anxiety_Does_Not_Predict_Exam_Performance_Whe.pdf">Theobald and others, 2022</a></small>
+    </div>
+  </div>
+</section>
+
+<section class="hung" id="hung">
+  <svg class="line" viewBox="0 0 100 10" preserveAspectRatio="none" aria-hidden="true"><path d="M0 0Q50 14 100 0" vector-effect="non-scaling-stroke"/></svg>
+  <ul>
+    <li><a href="product.html"><span class="pics"><picture class="one"><source media="(max-width:820px)" srcset="pic/worst-1-p.webp"><img src="pic/worst-1.webp" width="1200" height="750" loading="lazy" alt=""></picture><picture class="two"><source media="(max-width:820px)" srcset="pic/worst-7-p.webp"><img src="pic/worst-7.webp" width="1200" height="750" loading="lazy" alt=""></picture></span><b><i>B</i>Product</b><span>Eight questions. Eight things go wrong.</span></a></li>
+    <li><a href="about.html"><span class="pics"><picture class="one"><source media="(max-width:820px)" srcset="pic/calm-p.webp"><img src="pic/calm.webp" width="1200" height="750" loading="lazy" alt=""></picture><picture class="two"><source media="(max-width:820px)" srcset="pic/storm-p.webp"><img src="pic/storm.webp" width="1200" height="750" loading="lazy" alt=""></picture></span><b><i>C</i>About</b><span>Why you shouldn’t calm down yet.</span></a></li>
+    <li><a href="made.html"><span class="pics"><picture class="one"><source media="(max-width:820px)" srcset="pic/light-both-p.webp"><img src="pic/light-both.webp" width="1200" height="750" loading="lazy" alt=""></picture><picture class="two"><source media="(max-width:820px)" srcset="pic/light-off-p.webp"><img src="pic/light-off.webp" width="1200" height="750" loading="lazy" alt=""></picture></span><b><i>D</i>How it’s made</b><span>Turn the whole room off.</span></a></li>
+  </ul>
+</section>
+
+<section class="last page">
+  <h2>Your seat is waiting.</h2>
+  <a class="big" href="play.html" data-touch>Start</a>
+  <p><!--help--></p>
+</section>
+</main>
+<!--slip-->

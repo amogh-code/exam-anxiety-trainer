@@ -1,8 +1,8 @@
 // The exam hall. The room's light was worked out in advance with a path tracer (see README), once for
 // morning sun and once for tube lights, so here it only has to be mixed. People, bell and fans are live.
-import * as T from '../vendor/three.js';
-import { Spring, calmMotion, clamp } from './spring.js';
-import { buildDoll, buildInvigilator, KINDS } from './people.js';
+import * as T from '../vendor/three.js?v=251890a6';
+import { Spring, calmMotion, clamp } from './spring.js?v=251890a6';
+import { buildDoll, buildInvigilator, KINDS } from './people.js?v=251890a6';
 
 // Morning sun through the five left windows, worked out per pixel so the patches slide over people as they move.
 const LIGHT = `
@@ -226,7 +226,7 @@ export async function createHall(canvas, handle, { onStrike = () => {}, onProgre
   function say(wide, narrow) {
     const next = [[].concat(wide), narrow ? [].concat(narrow) : null], id = JSON.stringify(next);
     if (id === shown) return;
-    shown = id; if (ink.x < 0.05) { lines = next; layWords(); ink.set(0); ink.goal = 1; } else { queue = next; ink.goal = 0; ink.k = 60; ink.c = 15; }
+    shown = id; if (ink.x < 0.05) { queue = null; lines = next; layWords(); ink.set(0); ink.goal = 1; } else { queue = next; ink.goal = 0; ink.k = 60; ink.c = 15; }
   }
   function board(draw) { const g = chalk.getContext('2d'); g.clearRect(0, 0, 1024, 288); if (draw) { g.fillStyle = g.strokeStyle = '#e9ede2'; g.textBaseline = 'middle'; draw(g, 1024, 288); } chalkTex.needsUpdate = true; }
 
@@ -286,9 +286,9 @@ export async function createHall(canvas, handle, { onStrike = () => {}, onProgre
   let lastHands = -1; function drawClockEvery(a) { const tick = Math.floor(a * 12 / 0.10472); if (tick !== lastHands) { lastHands = tick; drawClock(tick * 0.10472 / 12); if (state.ticking && api.onTick) api.onTick(); } }
 
   // If frames come late, draw fewer pixels rather than fewer frames.
-  let running = false, last = 0, id = 0, frames = 0, spent = 0, sharp = 1;
+  let running = false, last = 0, id = 0, frames = 0, spent = 0, sharp = 1, cost = 3;
   const pace = dt => { if (frames++ < 0) return; spent += dt; if (frames < 45) return; const mean = spent / frames; frames = spent = 0; if (mean > 0.0195 && sharp > 0.5) { sharp *= 0.84; width = 0; } };
-  const loop = now => { id = requestAnimationFrame(loop); const dt = Math.min(0.05, (now - last) / 1000 || 0.016); last = now; pace(dt); resize(); frame(); step(dt); follow(); renderer.render(scene, camera); };
+  const loop = now => { id = requestAnimationFrame(loop); const dt = Math.min(0.05, (now - last) / 1000 || 0.016); last = now; pace(dt); resize(); const from = performance.now(); frame(); step(dt); follow(); renderer.render(scene, camera); cost += (performance.now() - from - cost) * 0.06; };
 
   // ---------- touching the bell: a round button lies over it and follows it ----------
   let held = null;
@@ -304,7 +304,7 @@ export async function createHall(canvas, handle, { onStrike = () => {}, onProgre
   const api = {
     state, say, board, strike, sun, tube, glow, roll, lean, yaw, seats, portrait: () => portrait, onTick: null,
     start() { if (!running) { running = true; frames = -30; spent = 0; last = performance.now(); id = requestAnimationFrame(loop); } }, stop() { running = false; cancelAnimationFrame(id); },
-    info: () => ({ triangles: renderer.info.render.triangles, calls: renderer.info.render.calls, pixels: renderer.getPixelRatio() }),
+    info: () => ({ triangles: renderer.info.render.triangles, calls: renderer.info.render.calls, pixels: renderer.getPixelRatio(), ms: cost }),
     // for pictures and tests: advance by hand
     advance(seconds, draw = true) { resize(); for (let t = 0; t < seconds; t += 0.03) { frame(); step(0.03); } follow(); if (draw) renderer.render(scene, camera); },
     // the student whose head would cover the bell waits until it has gone up

@@ -5,21 +5,21 @@
 <script>if(/^#(map|pick|lab)/.test(location.hash))location.replace('play.html'+location.search+location.hash)</script>
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <title>Exam Anxiety Trainer: have your worst exam here</title>
-<meta name="description" content="Sit the worst exam of your life in a 3D exam hall, and find out which pressure really costs you marks.">
+<meta name="description" content="A pretend 3D exam hall that helps you spot which pressure costs you marks.">
 <meta name="author" content="Amogh Sai Krishnan">
 <meta name="theme-color" content="#a9cbb8">
-<meta property="og:title" content="Have your worst exam here">
-<meta property="og:description" content="Scary isn’t the same as costly. Find out which pressure really takes your marks.">
+<meta property="og:title" content="Exam Anxiety Trainer: have your worst exam here">
+<meta property="og:description" content="A pretend 3D exam hall that helps you spot which pressure costs you marks.">
 <meta property="og:image" content="https://amogh-code.github.io/exam-anxiety-trainer/shots/hall.jpg">
 <meta property="og:url" content="https://amogh-code.github.io/exam-anxiety-trainer/">
 <meta property="og:type" content="website">
 <meta name="twitter:card" content="summary_large_image">
 <link rel="icon" href="icon.svg" type="image/svg+xml">
 <link rel="preload" href="assets/fonts/khand-latin-700.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="src/paint.css">
-<link rel="stylesheet" href="src/map.css">
-<link rel="stylesheet" href="src/start.css">
-<script type="module" src="src/start.js"></script>
+<link rel="stylesheet" href="src/paint.css?v=251890a6">
+<link rel="stylesheet" href="src/slip.css?v=251890a6">
+<link rel="stylesheet" href="src/start.css?v=251890a6">
+<script type="module" src="src/start.js?v=251890a6"></script>
 </head>
 <body>
 <main>
@@ -27,6 +27,7 @@
   <div class="ticket" id="ticket">
     <svg class="string" viewBox="0 0 100 20" preserveAspectRatio="none" aria-hidden="true"><path d="M0 21 50 1 100 21" vector-effect="non-scaling-stroke"/></svg>
     <div class="main">
+      <h1>Have your worst exam here.</h1>
       <div class="photo">
         <video id="film" poster="start/hall.webp" muted loop playsinline preload="metadata" width="1120" height="700" aria-label="The bell rings and students drop into their seats. The invigilator stares, every head turns and the power goes. Then the result: you said 2, you got 5."><source src="start/hall-s.mp4" media="(max-width:820px)" type="video/mp4"><source src="start/hall.mp4" type="video/mp4"></video>
         <ol id="acts">
@@ -36,16 +37,16 @@
         </ol>
       </div>
       <div class="words">
-        <h1>Exam Anxiety Trainer</h1>
-        <p class="is">Exam anxiety is the racing heart and blank mind that arrive with the question paper.</p>
+        <p class="is">Exam Anxiety Trainer is a pretend exam hall that helps you spot which pressure costs you marks.</p>
         <dl>
-          <div><dt>Our take</dt><dd>Scary isn’t the same as costly. Find out which fear really takes your marks.</dd></div>
+          <div><dt>Our take</dt><dd>Scary isn’t the same as costly.</dd></div>
           <div><dt>You leave with</dt><dd>A map of scary against costly.</dd></div>
         </dl>
+        <a class="skip low" href="play.html#pick">Skip to one pressure</a>
       </div>
     </div>
     <div class="stub" id="stub">
-      <a class="go" id="go" href="play.html" draggable="false">Start</a>
+      <a class="go" id="go" data-first href="play.html" draggable="false">Start</a>
       <span class="enter">or press Enter</span>
       <ul><li>About 5 minutes</li><li>Phone or laptop</li><li>No sign-up</li></ul>
       <a class="skip" id="skip" href="play.html#pick">Skip to one pressure</a>
@@ -53,7 +54,7 @@
   </div>
 </header>
 
-<section class="what">
+<section class="what page">
   <div>
     <h2>What is exam anxiety?</h2>
     <p>Worry before a test. Your body gets ready to run, and all you have to do is sit.</p>
@@ -73,36 +74,28 @@
   </div>
 </section>
 
-<section class="do">
-  <h2>What you do</h2>
-  <ol id="steps">
-    <li class="on"><a href="play.html"><picture><source media="(max-width:820px),(max-width:950px) and (max-height:480px)" srcset="start/1-p.webp"><img src="start/1.webp" width="1200" height="750" loading="lazy" alt="The answer sheet asks how many of 8 you will get. The 2 is filled in."></picture><b>Guess your score</b></a></li>
-    <li><a href="play.html"><picture><source media="(max-width:820px),(max-width:950px) and (max-height:480px)" srcset="start/2-p.webp"><img src="start/2.webp" width="1200" height="750" loading="lazy" alt="A sum on a pink answer sheet while the invigilator stands over you."></picture><b>Sit your worst exam</b></a></li>
-    <li><a href="play.html"><picture><source media="(max-width:820px),(max-width:950px) and (max-height:480px)" srcset="start/3-p.webp"><img src="start/3.webp" width="1200" height="750" loading="lazy" alt="Two rows of bubbles: you said 2, you got 5."></picture><b>See what really happened</b></a></li>
-  </ol>
+<section class="hung" id="hung">
+  <svg class="line" viewBox="0 0 100 10" preserveAspectRatio="none" aria-hidden="true"><path d="M0 0Q50 14 100 0" vector-effect="non-scaling-stroke"/></svg>
+  <ul>
+    <li><a href="product.html"><span class="pics"><picture class="one"><source media="(max-width:820px)" srcset="pic/worst-1-p.webp"><img src="pic/worst-1.webp" width="1200" height="750" loading="lazy" alt=""></picture><picture class="two"><source media="(max-width:820px)" srcset="pic/worst-7-p.webp"><img src="pic/worst-7.webp" width="1200" height="750" loading="lazy" alt=""></picture></span><b><i>B</i>Product</b><span>Eight questions. Eight things go wrong.</span></a></li>
+    <li><a href="about.html"><span class="pics"><picture class="one"><source media="(max-width:820px)" srcset="pic/calm-p.webp"><img src="pic/calm.webp" width="1200" height="750" loading="lazy" alt=""></picture><picture class="two"><source media="(max-width:820px)" srcset="pic/storm-p.webp"><img src="pic/storm.webp" width="1200" height="750" loading="lazy" alt=""></picture></span><b><i>C</i>About</b><span>Why you shouldn’t calm down yet.</span></a></li>
+    <li><a href="made.html"><span class="pics"><picture class="one"><source media="(max-width:820px)" srcset="pic/light-both-p.webp"><img src="pic/light-both.webp" width="1200" height="750" loading="lazy" alt=""></picture><picture class="two"><source media="(max-width:820px)" srcset="pic/light-off-p.webp"><img src="pic/light-off.webp" width="1200" height="750" loading="lazy" alt=""></picture></span><b><i>D</i>How it’s made</b><span>Turn the whole room off.</span></a></li>
+  </ul>
 </section>
 
-<section class="get" id="map">
-  <h2>You leave with your own map</h2>
-  <p>This student is made up.</p>
-  <figure id="chart"></figure>
-</section>
-
-<section class="trust">
-  <h2>How far to trust it</h2>
-  <div class="halves">
-    <div><b>Checked</b><p>On 8 real people doing a task in a hurry, the true cost fell inside its range 3 times in 4.</p></div>
-    <div class="no"><b>Not checked</b><p>Whether this helps on the day. Nobody has tested that, and it isn’t treatment.</p></div>
-  </div>
-  <a class="more" href="how.html">How it works, and what it can’t tell you</a>
-</section>
-
-<section class="last">
-  <h2>Have your worst exam here.</h2>
-  <a class="go" href="play.html" data-touch>Start</a>
+<section class="last page">
+  <h2>Your seat is waiting.</h2>
+  <a class="big" href="play.html" data-touch>Start</a>
   <p>If it ever feels like too much, <a href="tel:14416">call 14416</a>. <span class="one">Tele-MANAS</span>, India, free, day and night.</p>
 </section>
 </main>
+<nav class="slip" aria-label="Pages"><span class="under"></span>
+  <a href="./" aria-current="page"><i>A</i><span class="long">Home</span><span class="short" aria-hidden="true">Home</span></a>
+  <a href="product.html"><i>B</i><span class="long">Product</span><span class="short" aria-hidden="true">Product</span></a>
+  <a href="about.html"><i>C</i><span class="long">About</span><span class="short" aria-hidden="true">About</span></a>
+  <a href="made.html"><i>D</i><span class="long">How it’s made</span><span class="short" aria-hidden="true">Made</span></a>
+  <a class="go" href="play.html" data-touch>Start</a>
+</nav>
 <script src="https://amogh-code.github.io/signature.js" defer></script>
 </body>
 </html>

@@ -1,6 +1,6 @@
 // The pink answer sheet. It springs up over the desk, asks one thing at a time and hands back what you marked.
-import { Spring, calmMotion } from './spring.js';
-import { scribble } from './scribble.js';
+import { Spring, calmMotion } from './spring.js?v=251890a6';
+import { scribble } from './scribble.js?v=251890a6';
 
 const LETTERS = 'ABCDEFGH';
 const el = (tag, cls, html) => { const e = document.createElement(tag); if (cls) e.className = cls; if (html !== undefined) e.innerHTML = html; return e; };

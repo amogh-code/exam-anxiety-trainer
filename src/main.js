@@ -1,11 +1,11 @@
 // The director: decides what the hall does, what the sheet asks and when.
-import { measure, Clock, rng } from './engine.js';
-import { Papers } from './questions.js';
-import { Clockwork, LEFT, clamp } from './spring.js';
-import { Sound } from './sound.js';
-import { Sheet, el } from './sheet.js';
-import { createMap, icon, LABEL } from './map.js';
-import { createHall } from './hall.js';
+import { measure, Clock, rng } from './engine.js?v=251890a6';
+import { Papers } from './questions.js?v=251890a6';
+import { Clockwork, LEFT, clamp } from './spring.js?v=251890a6';
+import { Sound } from './sound.js?v=251890a6';
+import { Sheet, el } from './sheet.js?v=251890a6';
+import { createMap, icon, LABEL } from './map.js?v=251890a6';
+import { createHall } from './hall.js?v=251890a6';
 
 const $ = id => document.getElementById(id), root = document.documentElement;
 const stage = $('stage'), wall = $('wall'), bellButton = $('bell'), leaveButton = $('leave');
@@ -191,7 +191,8 @@ async function visit(id, choosing = false) {
 }
 const wait = () => bellRung().then(() => visit());
 offer(); if (Object.keys(tense).length) updateMap(); say('Ring the bell.', ['Ring', 'the bell.']); wait();
-if (location.hash.includes('pick')) visit(null, true);
+// Links from the other pages: straight to the five pressures, or to one of them.
+if (location.hash.includes('pick')) visit(null, true); else { const one = IDS.find(id => location.hash.startsWith(`#${id}`)); if (one) visit(one); }
 
 // ---------- the 3D hall takes over when it is ready ----------
 const canvas = $('hall');
@@ -204,7 +205,7 @@ const canvas = $('hall');
     real.onTick = () => playing && sound.tick(real.state.clockRate > 1 ? 0.22 : 0.05);
     real.advance(0.1); stage.classList.remove('plain'); $('opening').remove(); let seen = true; const go = () => (seen && !document.hidden && !time.paused ? real.start() : real.stop());
     new IntersectionObserver(e => { seen = e[0].isIntersecting; go(); }).observe(stage); document.addEventListener('visibilitychange', go); go();
-    if (location.hash.includes('lab')) Object.assign(window, { hall: real, time, sheet, trials, tense, updateMap, setSound, el, say, WORST });
+    if (location.hash.includes('lab')) Object.assign(window, { hall: real, time, sheet, trials, tense, updateMap, setSound, el, say, board, WORST, go: visit });
   } catch (e) { console.warn('The 3D hall could not start, so the painted wall stays.', e); $('opening').remove(); $('trouble').hidden = false; }
 })();
 $('trouble').lastElementChild.onclick = () => location.reload();

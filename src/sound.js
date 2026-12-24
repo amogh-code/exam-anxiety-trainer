@@ -4,7 +4,8 @@ const CLIPS = ['chair1', 'chair2', 'chair3', 'cough1', 'cough2', 'throat1', 'thr
 const PLATE = [[1, 1, 4.6], [1.73, 0.55, 3.4], [2.33, 0.8, 2.8], [3.91, 0.34, 1.7], [4.11, 0.42, 1.5], [6.3, 0.22, 0.8], [6.71, 0.2, 0.7], [9.2, 0.12, 0.35]];
 
 export class Sound {
-  constructor() { this.on = false; this.clips = {}; this.beds = {}; }
+  static plate = PLATE;
+  constructor(names = CLIPS) { this.names = names; this.on = false; this.clips = {}; this.beds = {}; }
   // Off until someone turns it on. Browsers also want a touch first.
   wake() {
     if (!this.on) return;
@@ -15,7 +16,7 @@ export class Sound {
     this.out = c.createGain(); this.out.gain.value = this.on ? 0.9 : 0;
     const limit = c.createDynamicsCompressor(); this.out.connect(limit).connect(c.destination);
     this.hall = c.createConvolver(); this.hall.buffer = tail; const wet = c.createGain(); wet.gain.value = 0.5; this.hall.connect(wet).connect(this.out);
-    this.loading = Promise.all(CLIPS.map(async name => {
+    this.loading = Promise.all(this.names.map(async name => {
       try { const r = await fetch(new URL(`../assets/sound/${name}.mp3`, import.meta.url)); this.clips[name] = await c.decodeAudioData(await r.arrayBuffer()); } catch { /* a missing clip is silence, not a failure */ }
     })).then(() => { this.bed('room', 0.55); this.bed('fan', 0.35); });
   }

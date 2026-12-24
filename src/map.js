@@ -1,5 +1,5 @@
 // The pressure map: how tense each pressure made you, against the marks it cost you.
-import { Spring, clamp } from './spring.js';
+import { Spring, clamp } from './spring.js?v=251890a6';
 
 export const ICON = {
   clock: '<circle cx="12" cy="12" r="9"/><path d="M12 6.500V12l3.5 2.5"/>',
